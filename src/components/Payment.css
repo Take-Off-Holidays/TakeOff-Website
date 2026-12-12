@@ -1,0 +1,237 @@
+.payment-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(28rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  border-radius: 1rem;
+  background: transparent;
+}
+
+.payment-dialog::backdrop {
+  background: rgb(15 23 42 / 75%);
+}
+
+.payment-card,
+.passport-payment-panel {
+  font-family: Afacad, sans-serif;
+}
+
+.payment-card {
+  position: relative;
+  padding: clamp(1.25rem, 5vw, 2rem);
+  color: #111827;
+  background: #fff;
+}
+
+.payment-heading {
+  padding-right: 2rem;
+  font: 700 clamp(1.55rem, 4vw, 2rem)/1.15 'Abhaya Libre', serif;
+}
+
+.payment-close {
+  position: absolute;
+  top: .9rem;
+  right: .9rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  color: #475569;
+  font-size: 1.55rem;
+}
+
+.payment-close:hover {
+  background: #eff6ff;
+}
+
+.payment-field {
+  margin-top: 1rem;
+}
+
+.payment-field label {
+  display: block;
+  margin-bottom: .3rem;
+  color: #374151;
+  font-weight: 600;
+}
+
+.payment-field input {
+  width: 100%;
+  min-height: 3rem;
+  padding: .65rem .8rem;
+  border: 1px solid #cbd5e1;
+  border-radius: .75rem;
+  background: #f8fafc;
+  font-size: 1.125rem;
+}
+
+.payment-field input[aria-invalid="true"] {
+  border-color: #b91c1c;
+}
+
+.payment-field p {
+  margin-top: .3rem;
+  color: #b91c1c;
+}
+
+.payment-amount-input {
+  position: relative;
+}
+
+.payment-amount-input span {
+  position: absolute;
+  inset: 0 auto 0 .8rem;
+  display: grid;
+  place-items: center;
+  color: #475569;
+  pointer-events: none;
+}
+
+.payment-amount-input input {
+  padding-left: 2rem;
+}
+
+.payment-action {
+  width: 100%;
+  min-height: 3rem;
+  margin-top: 1.25rem;
+  padding: .65rem 1.25rem;
+  border-radius: 999px;
+  background: #2563eb;
+  color: #fff;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.payment-action:hover {
+  background: #1d4ed8;
+}
+
+.payment-card :is(input, button):focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.payment-card :disabled {
+  opacity: .6;
+}
+
+.payment-success[open],
+.payment-retry[open],
+.payment-verifying[open] {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border-radius: 0;
+  overflow-y: auto;
+}
+
+.payment-success[open] {
+  background: #eff6ff;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+html:has(:is(.payment-success, .payment-retry)[open]),
+body:has(:is(.payment-success, .payment-retry)[open]) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.payment-verifying::backdrop {
+  background: transparent;
+}
+
+.payment-retry-scene {
+  display: grid;
+  min-height: 100%;
+  place-items: center;
+  padding: 1.25rem;
+  background:
+    radial-gradient(circle at 18% 28%, #bfdbfe, transparent 35%),
+    radial-gradient(circle at 84% 74%, #99f6e4, transparent 35%),
+    linear-gradient(135deg, #eff6ff, #fff 52%, #ecfeff);
+}
+
+.payment-retry-card {
+  width: min(100%, 30rem);
+  border: 1px solid #dbeafe;
+  border-radius: 1.5rem;
+  box-shadow: 0 16px 42px #1e40af22;
+  animation: payment-retry-enter 420ms cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.payment-retry-brand {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  margin-right: 2.5rem;
+  color: #0a2b52;
+  font-weight: 700;
+}
+
+.payment-retry-brand img {
+  width: 2.25rem;
+  height: 2.25rem;
+  object-fit: contain;
+}
+
+.payment-retry-mark {
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  aspect-ratio: 1;
+  margin: 1.25rem 0 .75rem;
+  border: 1px dashed #b45309;
+  border-radius: 50%;
+  background: #fffbeb;
+  color: #92400e;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.payment-retry-message {
+  margin-top: .6rem;
+  color: #475569;
+  overflow-wrap: anywhere;
+}
+
+.payment-retry-details:not(:empty) {
+  display: grid;
+  gap: .5rem;
+  margin-top: 1rem;
+  padding: .75rem 1rem;
+  border-radius: .85rem;
+  background: #eff6ff;
+}
+
+.payment-retry-details div {
+  display: flex;
+  justify-content: space-between;
+  gap: .75rem;
+}
+
+.payment-retry-details dd {
+  text-align: right;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.payment-retry-edit {
+  display: block;
+  margin: .85rem auto 0;
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+
+@keyframes payment-retry-enter {
+  from { opacity: 0; transform: translateY(14px) scale(.985); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .payment-retry-card { animation: none; }
+}

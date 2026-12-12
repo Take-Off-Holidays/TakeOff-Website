@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import Payment from './Payment';
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -44,7 +45,8 @@ const Navbar = () => {
           </div>
 
           {/* Right Section */}
-          <div className="flex items-center self-start mt-1 sm:mt-1.5 md:mt-2">
+          <div className="flex items-center gap-2 self-start mt-1 sm:mt-1.5 md:mt-2">
+            <Payment />
             {/* Mobile Hamburger Menu */}
             <div className="md:hidden">
               <button 

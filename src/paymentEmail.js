@@ -1,0 +1,4 @@
+export function isPaymentEmail(value) {
+  return typeof value === 'string' && value.length <= 254 &&
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}

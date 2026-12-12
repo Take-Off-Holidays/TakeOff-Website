@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import lottie from 'lottie-web';
 
-const Loading = () => {
+const Loading = ({ label = 'Loading', labelId }) => {
   const containerRef = useRef(null);
   const [animationData, setAnimationData] = useState(null);
 
@@ -37,12 +37,13 @@ const Loading = () => {
 
   return (
     <div className="fixed inset-0 flex items-center justify-center bg-white bg-opacity-90 z-50">
-      <div className="flex flex-col items-center">
+      <div className="flex flex-col items-center" role="status">
         <div 
           ref={containerRef} 
           className="w-32 h-32"
+          aria-hidden="true"
         />
-        <p className="mt-4 text-lg font-semibold text-gray-700">Loading</p>
+        <p id={labelId} className="mt-4 text-lg font-semibold text-gray-700">{label}</p>
       </div>
     </div>
   );
